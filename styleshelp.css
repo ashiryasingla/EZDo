@@ -1,0 +1,177 @@
+
+    body {
+      background: linear-gradient(135deg, #0e3d43 0%, #06031a 100%);
+    }
+    
+    .help-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .help-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .help-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(137, 241, 255, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .help-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .help-card h3 {
+      color: #89f1ff;
+      font-size: 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .help-card p, .help-card li {
+      color: #cfcfcf;
+      line-height: 1.8;
+      font-size: 16px;
+      text-align: left;
+    }
+    
+    .help-card ul, .help-card ol {
+      margin: 10px 0;
+      padding-left: 25px;
+    }
+    
+    .help-card li {
+      margin: 8px 0;
+    }
+    
+    .tip-box {
+      background: rgba(4, 170, 109, 0.1);
+      border-left: 4px solid #04AA6D;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+    
+    .tip-box strong {
+      color: #89f1ff;
+    }
+    
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .shortcut-item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    
+    .shortcut-key {
+      background: rgba(137, 241, 255, 0.2);
+      color: #89f1ff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    
+    .icon {
+      font-size: 28px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .demo-image {
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 12px;
+      border: 2px solid rgba(137, 241, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, rgba(14, 61, 67, 0.3), rgba(6, 3, 26, 0.3));
+      padding: 15px;
+    }
+    
+    .fun-illustration {
+      text-align: center;
+      font-size: 80px;
+      margin: 20px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .step-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #04AA6D, #02875a);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-right: 8px;
+    }
+    
+    .feature-showcase {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(4, 170, 109, 0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(4, 170, 109, 0.2);
+    }
+    
+    .feature-showcase .emoji {
+      font-size: 60px;
+      animation: spin 4s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .wiggle {
+      animation: wiggle 1s ease-in-out infinite;
+    }
+    
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }

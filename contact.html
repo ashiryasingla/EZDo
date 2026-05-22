@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - EZDo</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #0e3d43 0%, #06031a 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(18, 24, 32, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-container img {
+      width: 55px;
+      height: 50px;
+      padding-left: 5px;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .logo-text .ez {
+      color: #89f1ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d0d6db;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #89f1ff;
+    }
+
+    .large-title {
+      font-size: 64px;
+      font-weight: 700;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .title {
+      color: #ffffff;
+    }
+    
+    .ez {
+      color: #89f1ff;
+    }
+
+    hr {
+      height: 2px;
+      width: 60px;
+      background-color: #04AA6D;
+      border: none;
+      margin: 20px auto;
+      border-radius: 2px;
+    }
+
+    .contact-section {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .contact-intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .contact-intro h2 {
+      font-size: 28px;
+      color: #ffffff !important;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .contact-intro h2 span {
+      color: #ffffff !important;
+    }
+
+    .contact-intro p {
+      color: #cfcfcf;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 100%;
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 28px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 15px;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #04AA6D;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 3px rgba(4, 170, 109, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: #0e3d43;
+      color: #ffffff;
+    }
+
+    .required {
+      color: #ff6b6b;
+      margin-left: 3px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #04AA6D 0%, #02875a 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(4, 170, 109, 0.4);
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(4, 170, 109, 0.5);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .success-message {
+      display: none;
+      background: rgba(4, 170, 109, 0.15);
+      border: 2px solid #04AA6D;
+      color: #ffffff;
+      padding: 18px 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .success-message.show {
+      display: block;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(18, 24, 32, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 60px;
+    }
+
+    footer p {
+      color: #aab8c2;
+      font-size: 14px;
+    }
+
+    @media screen and (max-width: 768px) {
+      nav {
+        padding: 15px 30px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .large-title {
+        font-size: 48px;
+      }
+
+      .contact-form {
+        padding: 25px;
+      }
+
+      .contact-intro h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo-container">
+      <img src="favicon.png" alt="EZDo Logo">
+      <span class="logo-text"><span class="ez">EZ</span>Do</span>
+    </a>
+    
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h1 class="large-title"><span class="ez title">EZ</span><span class="title">Do</span></h1>
+  <hr />
+
+  <div class="contact-section">
+    <div class="contact-intro">
+      <h2>📞 Contact for Queries</h2>
+      <p>Have questions, feedback, or found a bug? We'd love to hear from you!<br>Fill out the form below and we'll get back to you as soon as possible.</p>
+    </div>
+
+    <div class="success-message" id="successMessage">
+      ✅ Thank you! Your message has been sent successfully. We'll get back to you soon!
+    </div>
+
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/ashirysingla07@gmail.com" method="POST">
+      <!-- FormSubmit Configuration -->
+      <input type="hidden" name="_subject" value="New Contact Form Submission - EZDo">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      
+      <div class="form-group">
+        <label for="name">Your Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject <span class="required">*</span></label>
+        <select id="subject" name="subject" required>
+          <option value="">-- Select a topic --</option>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Bug Report">Bug Report</option>
+          <option value="Feature Request">Feature Request</option>
+          <option value="Technical Support">Technical Support</option>
+          <option value="Feedback">Feedback</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message <span class="required">*</span></label>
+        <textarea id="message" name="message" required placeholder="Tell us more about your inquiry, issue, or feedback..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 EZDo. Created by Ashirya Singla</p>
+  </footer>
+
+  <script>
+    // Show success message after form submission (if coming back from FormSubmit)
+    if (window.location.search.includes('success')) {
+      document.getElementById('successMessage').classList.add('show');
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>

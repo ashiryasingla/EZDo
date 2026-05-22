@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EZDo – Kanban</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styleshome.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo-container">
+      <img src="favicon.png" alt="logo" onerror="this.style.display='none'">
+      <div class="logo-text"><span class="ez">EZ</span>Do</div>
+    </a>
+
+    <div class="nav-actions">
+      <button class="btn" id="openAdd">➕ Add Task</button>
+      <button class="btn secondary" id="clearCompleted">🧹 Clear Completed</button>
+      <button class="btn ghost" id="exportBtn" title="Export board JSON">⤓ Export</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header-row">
+      <div>
+        <div class="title">Your Dashboard</div>
+        <div class="sub">Drag your tasks between columns – everything autosaves in your browser.</div>
+      </div>
+      <div class="sub" id="lastSaved">Last saved: —</div>
+    </div>
+
+    <div class="board" id="board">
+      <!-- Column: To Do -->
+      <section class="column" data-column="todo">
+        <div class="col-header">
+          <div>
+            <div class="col-title">To Do</div>
+            <div class="col-count" id="count-todo">0</div>
+          </div>
+          <div class="chip">Backlog</div>
+        </div>
+        <div class="col-drop" id="todo"></div>
+      </section>
+
+      <!-- Column: In Progress -->
+      <section class="column" data-column="doing">
+        <div class="col-header">
+          <div>
+            <div class="col-title">In Progress</div>
+            <div class="col-count" id="count-doing">0</div>
+          </div>
+          <div class="chip">Sprint</div>
+        </div>
+        <div class="col-drop" id="doing"></div>
+      </section>
+
+      <!-- Column: Completed -->
+      <section class="column" data-column="done">
+        <div class="col-header">
+          <div>
+            <div class="col-title">Completed</div>
+            <div class="col-count" id="count-done">0</div>
+          </div>
+          <div class="chip">Archive</div>
+        </div>
+        <div class="col-drop" id="done"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Add/Edit form overlay -->
+  <div class="overlay" id="overlay">
+    <form class="form" id="taskForm" onsubmit="return false;">
+      <h3 id="formTitle">Add Task</h3>
+
+      <div class="field">
+        <label class="meta">Title</label>
+        <input type="text" id="taskTitle" placeholder="Short task title" required />
+      </div>
+
+      <div class="field">
+        <label class="meta">Description</label>
+        <textarea id="taskDesc" placeholder="Optional details"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <div style="flex:1" class="field">
+          <label class="meta">Assignee</label>
+          <input type="text" id="taskAssignee" placeholder="Name (optional)"/>
+        </div>
+        <div style="width:150px" class="field">
+          <label class="meta">Due</label>
+          <input type="date" id="taskDue" />
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button class="btn secondary" id="cancelForm" type="button">Cancel</button>
+        <button class="btn" id="saveTask" type="button">Save Task</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast">✅ Saved</div>
+
+  <footer>
+    <p>&copy; 2025 EZDo – Created by Ashirya Singla </p>
+  </footer>
+
+<script>
+  // DATA + STATE
+  const STORAGE_KEY = 'ezdo-kanban-v1';
+  let board = { todo: [], doing: [], done: [] };
+  let dragSrcId = null;
+  let editingCard = null;
+
+  // DOM refs
+  const todoCol = document.getElementById('todo');
+  const doingCol = document.getElementById('doing');
+  const doneCol = document.getElementById('done');
+  const overlay = document.getElementById('overlay');
+  const taskForm = document.getElementById('taskForm');
+  const taskTitle = document.getElementById('taskTitle');
+  const taskDesc = document.getElementById('taskDesc');
+  const taskAssignee = document.getElementById('taskAssignee');
+  const taskDue = document.getElementById('taskDue');
+  const toast = document.getElementById('toast');
+  const lastSaved = document.getElementById('lastSaved');
+
+  // Initialize
+  function uid(){ return 't'+Math.random().toString(36).slice(2,9) }
+  function nowISO(){ return new Date().toLocaleString() }
+
+  // Color palette for tasks
+  const taskColors = [
+    '#FF6B6B', // Red
+    '#4ECDC4', // Teal
+    '#45B7D1', // Blue
+    '#FFA07A', // Light Salmon
+    '#98D8C8', // Mint
+    '#F7DC6F', // Yellow
+    '#BB8FCE', // Purple
+    '#85C1E2', // Sky Blue
+    '#F8B739', // Orange
+    '#52B788', // Green
+    '#E76F51', // Coral
+    '#2A9D8F', // Dark Teal
+    '#E9C46A', // Gold
+    '#F4A261', // Sandy Brown
+    '#8E7CC3', // Lavender
+  ];
+
+  // Get random color for a new task
+  function getRandomColor() {
+    return taskColors[Math.floor(Math.random() * taskColors.length)];
+  }
+
+  // Get color for a task (use stored color or assign new one)
+  function getTaskColor(item) {
+    if (!item.color) {
+      item.color = getRandomColor();
+    }
+    return item.color;
+  }
+
+  function load(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      try{
+        board = JSON.parse(raw);
+      }catch(e){
+        console.warn('Invalid storage data, resetting');
+      }
+    }
+    renderAll();
+  }
+
+  function save(show=true){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(board));
+    lastSaved.textContent = 'Last saved: ' + nowISO();
+    if(show) flashToast('✅ Saved');
+  }
+
+  // Toast
+  let toastTimer;
+  function flashToast(msg){
+    toast.textContent = msg || 'Saved';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.remove('show'),1800);
+  }
+
+  // Create card DOM
+  function createCard(item) {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.draggable = true;
+    el.dataset.id = item.id;
+
+    // Set unique color for this card
+    const cardColor = getTaskColor(item);
+    el.style.setProperty('--card-color', cardColor);
+    el.style.background = `linear-gradient(180deg, 
+      ${cardColor}20, 
+      ${cardColor}10
+    )`;
+    el.style.borderColor = `${cardColor}50`;
+
+    // drag events
+    el.addEventListener('dragstart', e => {
+      dragSrcId = item.id;
+      el.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', item.id);
+    });
+
+    el.addEventListener('dragend', () => {
+      dragSrcId = null;
+      el.classList.remove('dragging');
+      document.querySelectorAll('.column').forEach(c => c.classList.remove('drag-over'));
+    });
+
+    // card inner HTML
+    el.innerHTML = `
+      <div class="row">
+        <div style="display:flex;flex-direction:column;gap:4px;flex:1">
+          <div class="title">${escapeHTML(item.title || 'Untitled')}</div>
+          <div class="meta">
+            ${item.assignee ? '👤 ' + escapeHTML(item.assignee) : ''}
+            ${item.due ? ' • 📅 ' + escapeHTML(item.due) : ''}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button title="Edit Task" class="edit-btn" data-edit-id="${item.id}">✏️</button>
+          <button title="Delete Task" class="delete-btn" data-delete-id="${item.id}">🗑️</button>
+        </div>
+      </div>
+      ${item.desc ? `<div class="desc">${escapeHTML(item.desc)}</div>` : ''}
+    `;
+
+    // ✏️ EDIT BUTTON HANDLER
+    const editBtn = el.querySelector('.edit-btn');
+    editBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // Find the item in the board
+      let foundItem = null;
+      for (const col of Object.keys(board)) {
+        foundItem = board[col].find(x => x.id === item.id);
+        if (foundItem) break;
+      }
+      if (foundItem) {
+        openEdit(foundItem);
+      }
+    });
+
+    // 🗑️ DELETE BUTTON HANDLER
+    const deleteBtn = el.querySelector('.delete-btn');
+    deleteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteTask(item.id);
+    });
+
+    // double-click to toggle complete
+    el.addEventListener('dblclick', () => toggleComplete(item.id));
+
+    return el;
+  }
+
+  // escape helper
+  function escapeHTML(s=''){ 
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+  }
+
+  // Render helpers
+  function renderColumn(colId){
+    const container = document.getElementById(colId);
+    container.innerHTML = '';
+    board[colId].forEach(item => {
+      const card = createCard(item);
+      container.appendChild(card);
+    });
+    document.getElementById('count-'+colId).textContent = board[colId].length;
+  }
+
+  function renderAll(){
+    ['todo','doing','done'].forEach(renderColumn);
+  }
+
+  // Drag & Drop on columns
+  document.querySelectorAll('.col-drop').forEach(col => {
+    col.addEventListener('dragover', e => {
+      e.preventDefault();
+      const columnSection = col.parentElement;
+      columnSection.classList.add('drag-over');
+    });
+
+    col.addEventListener('dragleave', e => {
+      const section = col.parentElement;
+      section.classList.remove('drag-over');
+    });
+
+    col.addEventListener('drop', e => {
+      e.preventDefault();
+      const targetCol = col.id;
+      const id = e.dataTransfer.getData('text/plain') || dragSrcId;
+      if(!id) return;
+      moveCardToColumn(id, targetCol);
+      document.querySelectorAll('.column').forEach(c => c.classList.remove('drag-over'));
+    });
+  });
+
+  // Move card logic
+  function moveCardToColumn(cardId, targetCol){
+    let item = null; let from = null;
+    for(const c of Object.keys(board)){
+      const idx = board[c].findIndex(x => x.id === cardId);
+      if(idx>=0){ item = board[c].splice(idx,1)[0]; from=c; break; }
+    }
+    if(!item) return;
+    if(targetCol === 'done' && item.completed !== true){
+      item.completed = true;
+      item.completedAt = new Date().toISOString();
+    } else if(targetCol !== 'done'){
+      item.completed = false;
+      delete item.completedAt;
+    }
+    board[targetCol].unshift(item);
+    renderAll();
+    save();
+  }
+
+  // Toggle complete by id (find and move)
+  function toggleComplete(id){
+    let fromCol;
+    for(const c of Object.keys(board)){
+      if(board[c].some(x=>x.id===id)){ fromCol=c; break; }
+    }
+    if(!fromCol) return;
+    const idx = board[fromCol].findIndex(x=>x.id===id);
+    const item = board[fromCol][idx];
+    const toCol = (fromCol === 'done') ? 'todo' : 'done';
+    board[fromCol].splice(idx,1);
+    if(toCol === 'done'){ 
+      item.completed = true; 
+      item.completedAt = new Date().toISOString(); 
+    } else { 
+      item.completed = false; 
+      delete item.completedAt; 
+    }
+    board[toCol].unshift(item);
+    renderAll();
+    save();
+  }
+
+  // Delete task function
+  function deleteTask(id) {
+    // Find which column the task is in
+    let taskTitle = '';
+    for (const col of Object.keys(board)) {
+      const task = board[col].find(x => x.id === id);
+      if (task) {
+        taskTitle = task.title;
+        break;
+      }
+    }
+
+    // Confirm deletion
+    if (!confirm(`Delete task "${taskTitle}"?\n\nThis action cannot be undone.`)) {
+      return;
+    }
+
+    // Remove from whichever column it's in
+    for (const col of Object.keys(board)) {
+      const idx = board[col].findIndex(x => x.id === id);
+      if (idx >= 0) {
+        board[col].splice(idx, 1);
+        renderAll();
+        save();
+        flashToast('🗑️ Task deleted');
+        return;
+      }
+    }
+  }
+
+  // Add / Edit task
+  document.getElementById('openAdd').addEventListener('click', ()=> openAdd());
+  document.getElementById('cancelForm').addEventListener('click', closeOverlay);
+  document.getElementById('saveTask').addEventListener('click', submitForm);
+  document.getElementById('clearCompleted').addEventListener('click', clearCompleted);
+  document.getElementById('exportBtn').addEventListener('click', exportJSON);
+
+  function openAdd(){
+    editingCard = null;
+    document.getElementById('formTitle').textContent = 'Add Task';
+    taskTitle.value = '';
+    taskDesc.value = '';
+    taskAssignee.value = '';
+    taskDue.value = '';
+    overlay.classList.add('show');
+    taskTitle.focus();
+  }
+
+  function openEdit(item){
+    editingCard = item;
+    document.getElementById('formTitle').textContent = 'Edit Task';
+    taskTitle.value = item.title || '';
+    taskDesc.value = item.desc || '';
+    taskAssignee.value = item.assignee || '';
+    taskDue.value = item.due || '';
+    overlay.classList.add('show');
+    taskTitle.focus();
+  }
+
+  function closeOverlay(){
+    overlay.classList.remove('show');
+    editingCard = null;
+  }
+
+  function submitForm(){
+    const title = taskTitle.value.trim();
+    if(!title){ 
+      alert('Please enter a title'); 
+      taskTitle.focus(); 
+      return; 
+    }
+    
+    const obj = {
+      id: editingCard ? editingCard.id : uid(),
+      title,
+      desc: taskDesc.value.trim(),
+      assignee: taskAssignee.value.trim(),
+      due: taskDue.value || '',
+      completed: editingCard ? (editingCard.completed || false) : false,
+      createdAt: editingCard ? editingCard.createdAt : new Date().toISOString()
+    };
+
+    if(editingCard){
+      // Update existing task in whichever column it's in
+      for(const c of Object.keys(board)){
+        const idx = board[c].findIndex(x => x.id === editingCard.id);
+        if(idx>=0){ 
+          board[c][idx] = {...board[c][idx], ...obj}; 
+          break; 
+        }
+      }
+      flashToast('✅ Task updated');
+    }else{
+      // new tasks go to todo
+      board.todo.unshift(obj);
+      flashToast('✅ Task added');
+    }
+    
+    closeOverlay();
+    renderAll();
+    save(false);
+  }
+
+  // Clear completed
+  function clearCompleted(){
+    if(!confirm('Remove all completed tasks?')) return;
+    const count = board.done.length;
+    board.done = [];
+    renderAll();
+    save();
+    flashToast(`🧹 ${count} task(s) cleared`);
+  }
+
+  // Export JSON
+  function exportJSON(){
+    const blob = new Blob([JSON.stringify(board, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; 
+    a.download = 'ezdo-board-'+new Date().toISOString().split('T')[0]+'.json'; 
+    document.body.appendChild(a); 
+    a.click();
+    a.remove(); 
+    URL.revokeObjectURL(url);
+    flashToast('⤓ Board exported');
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e=>{
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
+      e.preventDefault();
+      save(true);
+    }
+    // Esc to close overlay
+    if(e.key === 'Escape' && overlay.classList.contains('show')){
+      closeOverlay();
+    }
+  });
+
+  // Initial load
+  load();
+
+  // Double-click column header to quick-add task
+  document.querySelectorAll('.col-header').forEach(h=>{
+    h.addEventListener('dblclick', ()=> {
+      const col = h.closest('.column').querySelector('.col-drop').id;
+      const t = prompt('Quick task title:');
+      if(t && t.trim()){
+        board[col].unshift({
+          id:uid(), 
+          title:t.trim(), 
+          desc:'', 
+          assignee:'', 
+          due:'', 
+          completed:(col==='done'), 
+          createdAt:new Date().toISOString()
+        });
+        renderAll(); 
+        save();
+      }
+    });
+  });
+
+  // Auto-save periodically
+  setInterval(()=> save(false), 30000);
+
+  // Form Enter key submit
+  taskForm.addEventListener('keydown', (e)=> {
+    if(e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      submitForm();
+    }
+  });
+</script>
+
+</body>
+</html>

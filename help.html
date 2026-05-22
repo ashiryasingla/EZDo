@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EZDo Help - How to Use Your Task Board</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styleshelp.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo-container">
+      <img src="favicon.png" width="55" height="50" style="padding-left:5px;">
+      <div class="logo-text"><span class="ez">EZ</span>Do</div>
+    </a>
+    
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h1 class="large-title"><span class="ez title">EZ</span><span class="title">Do</span> Help</h1>
+  <hr />
+
+  <div class="help-section">
+    <p style="text-align: center; font-size: 20px; margin-bottom: 40px;">
+      Master your EZDo board with these quick tips and guides
+    </p>
+
+    <!-- Getting Started -->
+    <div class="help-card">
+      <h3><span class="icon">🚀</span> Getting Started</h3>
+      <p>EZDo uses a simple Kanban board with three columns to help you track your work:</p>
+      <ul>
+        <li><strong>To Do</strong> - Tasks waiting to be started (your backlog)</li>
+        <li><strong>In Progress</strong> - Tasks you're actively working on (your sprint)</li>
+        <li><strong>Completed</strong> - Finished tasks (your archive)</li>
+      </ul>
+      <div class="tip-box">
+        <strong>💡 Pro Tip:</strong> All your data is saved automatically in your browser. No account needed!
+      </div>
+    </div>
+
+    <!-- Adding Tasks -->
+    <div class="help-card">
+      <h3><span class="icon">➕</span> Adding Tasks</h3>
+      <ol>
+        <li>Click the <strong>"➕ Add Task"</strong> button in the top navigation</li>
+        <li>Enter your task title (required)</li>
+        <li>Add optional details:
+          <ul>
+            <li>Description for context</li>
+            <li>Assignee name</li>
+            <li>Due date</li>
+          </ul>
+        </li>
+        <li>Click <strong>"Save Task"</strong> to add it to your To Do column</li>
+      </ol>
+      <div class="tip-box">
+        <strong>💡 Quick Add:</strong> Double-click any column header to quickly add a task to that column!
+      </div>
+    </div>
+
+    <!-- Moving Tasks -->
+    <div class="help-card">
+      <h3><span class="icon">🔄</span> Moving Tasks</h3>
+      <p>There are two ways to move tasks between columns:</p>
+      <ol>
+        <li><strong>Drag and Drop:</strong> Click and hold a task card, then drag it to another column</li>
+        <li><strong>Double-Click:</strong> Double-click any task to instantly toggle between To Do and Completed</li>
+      </ol>
+      <p>When you drag a task over a column, you'll see a highlight effect showing where it will land.</p>
+    </div>
+
+    <!-- Editing & Deleting -->
+    <div class="help-card">
+      <h3><span class="icon">✏️</span> Editing & Deleting Tasks</h3>
+      <p>Each task card has two action buttons:</p>
+      <ul>
+        <li><strong>✏️ Edit Button:</strong> Click to modify the task title, description, assignee, or due date</li>
+        <li><strong>🗑️ Delete Button:</strong> Click to permanently remove a task (you'll be asked to confirm)</li>
+      </ul>
+      <p>You can also rename tasks directly by editing them in the form.</p>
+    </div>
+
+    <!-- Board Management -->
+    <div class="help-card">
+      <h3><span class="icon">🧹</span> Board Management</h3>
+      <p>Keep your board clean and organized:</p>
+      <ul>
+        <li><strong>Clear Completed:</strong> Click "🧹 Clear Completed" to remove all tasks from your Completed column at once</li>
+        <li><strong>Export Board:</strong> Click "⤓ Export" to download your entire board as a JSON file for backup</li>
+      </ul>
+      <div class="tip-box">
+        <strong>💡 Auto-Save:</strong> Your board saves automatically every 30 seconds and after every change. Check "Last saved" at the top to see when it was last saved.
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="help-card">
+      <h3><span class="icon">⌨️</span> Keyboard Shortcuts</h3>
+      <div class="shortcut-grid">
+        <div class="shortcut-item">
+          <span class="shortcut-key">Ctrl/Cmd + S</span>
+          <p style="margin-top: 8px;">Manually save your board</p>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">Esc</span>
+          <p style="margin-top: 8px;">Close the add/edit task form</p>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">Enter</span>
+          <p style="margin-top: 8px;">Submit the task form (works everywhere except description field)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task Colors -->
+    <div class="help-card">
+      <h3><span class="icon">🎨</span> Task Colors</h3>
+      <p>Each task gets a unique color automatically to help you distinguish between different tasks at a glance. The colored accent bar on the left of each card helps make your board more visual and organized.</p>
+    </div>
+
+    <!-- Troubleshooting -->
+    <div class="help-card">
+      <h3><span class="icon">🔧</span> Troubleshooting</h3>
+      <p><strong>Q: My tasks disappeared!</strong></p>
+      <p>A: EZDo stores all data in your browser's local storage. Tasks are tied to the specific browser and device you're using. If you cleared your browser data or switched browsers/devices, your tasks won't transfer.</p>
+      
+      <p style="margin-top: 15px;"><strong>Q: Can I access my board on multiple devices?</strong></p>
+      <p>A: Not automatically. Since data is stored locally in your browser, it doesn't sync across devices. Use the Export feature to back up your board and move it between devices if needed.</p>
+      
+      <p style="margin-top: 15px;"><strong>Q: How do I back up my data?</strong></p>
+      <p>A: Click the "⤓ Export" button to download a JSON file of your entire board. Keep this file safe!</p>
+    </div>
+
+    <!-- Still Need Help -->
+    <div class="help-card" style="background: rgba(4, 170, 109, 0.1); border: 2px solid #04AA6D;">
+      <h3><span class="icon">💬</span> Still Need Help?</h3>
+      <p>If you're experiencing issues or have questions not covered here:</p>
+      <ul>
+        <li>Check out the <a href="about.html" style="color: #89f1ff; text-decoration: underline;">About page</a> to learn more about EZDo</li>
+        <li>Visit our <a href="contact.html" style="color: #89f1ff; text-decoration: underline;">Contact page</a> to reach out directly</li>
+      </ul>
+      <p style="margin-top: 15px; margin-bottom: 0;">We're here to help you stay organized and productive!</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 EZDo – Created by Ashirya Singla</p>
+  </footer>
+</body>
+</html>
